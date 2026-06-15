@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест: хто ти з ієрархії перевертнів?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero panel" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">місячний тест зграї · deluxe edition</div>
+        <h1>Хто ти в ієрархії перевертнів?</h1>
+        <p class="lead">Глибший, дивніший і значно крінжовіший тест: 18 питань, дата народження, автоматичний фентезі-натал і шанс стати ким завгодно — від Alpha до Позер-сігми.</p>
+        <div class="hero-actions">
+          <button type="button" onclick="scrollToBirth()">Почати місячний обряд</button>
+          <button type="button" class="secondary" onclick="document.getElementById('characters').scrollIntoView({behavior:'smooth'})">Подивитися персонажів</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="birth-card panel" id="birthCard">
+      <div class="section-head">
+        <span class="tag soft">авто-натальна карта</span>
+        <h2>Введи дату народження — тест сам порахує знаки</h2>
+        <p>Більше не треба вручну обирати Сонце, Місяць і Асцендент. Введи дату, а час і місто можеш додати для точнішого мемного вайбу. Це фентезі-формула для тесту, не професійна астрологічна карта.</p>
+      </div>
+
+      <form id="birthForm" class="birth-grid" onsubmit="startQuiz(event)">
+        <label>
+          <span>Дата народження</span>
+          <input type="date" id="birthDate" required />
+        </label>
+
+        <label>
+          <span>Час народження</span>
+          <input type="time" id="birthTime" />
+        </label>
+
+        <label>
+          <span>Місто / місце народження</span>
+          <input type="text" id="birthPlace" placeholder="Напр. Київ" />
+        </label>
+
+        <div class="auto-astro" id="autoAstro">
+          <div><b>Сонце</b><span id="autoSun">—</span></div>
+          <div><b>Місяць</b><span id="autoMoon">—</span></div>
+          <div><b>Асцендент</b><span id="autoRising">—</span></div>
+        </div>
+
+        <div class="birth-note">
+          <b>Як працює:</b> Сонце рахується за датою. Місяць — приблизною місячною формулою для гри. Асцендент — за датою, часом і текстом міста; якщо часу нема, тест сам створює “місячний автопідбір”, щоб не змушувати тебе відкривати сімейний архів.
+        </div>
+
+        <button class="wide" type="submit">Почати тест</button>
+      </form>
+    </section>
+
+    <section class="quiz-card panel" id="quiz">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="qtop">
+        <div>
+          <div class="qcount" id="qcount"></div>
+          <div class="birth-mini" id="birthMini"></div>
+        </div>
+        <div class="q-actions">
+          <button class="secondary" type="button" onclick="restartQuiz()">Пройти ще раз</button>
+          <button class="secondary" type="button" onclick="backToBirth()">Змінити дату</button>
+        </div>
+      </div>
+      <h2 class="question" id="question"></h2>
+      <div class="answers" id="answers"></div>
+    </section>
+
+    <section class="result-card panel" id="result">
+      <div class="result-grid">
+        <div class="result-art">
+          <div class="result-media-frame">
+            <div class="result-blur" id="resultBlur"></div>
+            <img id="resultImg" alt="Персонаж результату" />
+          </div>
+        </div>
+        <div class="result-info">
+          <span class="tag" id="resultTag"></span>
+          <h2 id="resultTitle"></h2>
+          <p id="resultDesc"></p>
+          <div class="astro-box" id="astroBox"></div>
+          <div class="top-three" id="topThree"></div>
+          <div class="mini">
+            <div><b>Сила</b><span id="resultPower"></span></div>
+            <div><b>Слабкість</b><span id="resultWeakness"></span></div>
+            <div><b>У сюжеті</b><span id="resultStory"></span></div>
+            <div><b>Фраза</b><span id="resultQuote"></span></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" onclick="restartQuiz()">Пройти ще раз</button>
+            <button type="button" class="secondary" onclick="backToBirth()">Змінити дату</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="characters panel" id="characters">
+      <div class="section-head left">
+        <span class="tag soft">усі результати</span>
+        <h3>Усі можливі персонажі</h3>
+        <p>Так, тут реально можна випасти ким завгодно: Позер-сігмою, Юним вовком, Фейк-альфою, Самітником чи класичною верхівкою зграї.</p>
+      </div>
+      <div class="char-grid" id="characterGrid"></div>
+    </section>
+
+    <footer>Фентезі-тест за мотивами презентації про ієрархію перевертнів. Зроблено як смішний інтерактивний сайт, а не як астрологічний суд.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
